@@ -9,3 +9,5 @@ __pycache__/
 # Private planning notes
 EVENTS.md
 PRODUCT.md
+submissions/
+record-submissions.mjs
