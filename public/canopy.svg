@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 80">
+  <defs>
+    <radialGradient id="canopy-shadow">
+      <stop stop-color="#17303c" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#17303c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="canopy-asphalt" x1=".15" y1="0" x2=".85" y2="1">
+      <stop stop-color="#606c7a"/>
+      <stop offset=".55" stop-color="#485360"/>
+      <stop offset="1" stop-color="#3a434e"/>
+    </linearGradient>
+    <linearGradient id="canopy-panel" x1=".08" y1="0" x2=".72" y2="1">
+      <stop stop-color="#63ade6"/>
+      <stop offset=".4" stop-color="#36629f"/>
+      <stop offset="1" stop-color="#1c3058"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="48" cy="69" rx="44" ry="10.5" fill="url(#canopy-shadow)"/>
+  <!-- Isometric asphalt parking bay base -->
+  <path fill="#2d3640" d="M10 58 48 42l38 16v4.5L48 78.5 10 62.5z"/>
+  <path fill="#202830" d="M48 74 86 58v4.5L48 78.5z"/>
+  <path fill="#8e9aa5" d="M10 58 48 42l38 16-38 16z"/>
+  <path fill="url(#canopy-asphalt)" d="M13.5 58 48 43.5 82.5 58 48 72.5z"/>
+  <!-- Cast canopy shadow on asphalt -->
+  <path fill="#1b232b" opacity=".42" d="M18 59.5 47 47l28.5 11.8L46.5 71z"/>
+  <!-- Subtle parking stall stripes (aligned to SE/SW axes) -->
+  <path fill="none" stroke="#dbe3e8" stroke-opacity=".58" stroke-width="1.25" stroke-linecap="round" d="M24 54.5 39 60.7M33 50.7 48 56.9M42 46.9 57 53.1M39 68.5 59 60M51 70 71 61.5M26.5 63.3 46.5 54.8"/>
+  <!-- Subtle curb wheel stops -->
+  <path fill="#cfd7dc" opacity=".72" d="m22 57.6 3.6-1.5 1.3.6-3.6 1.5zm14.5-6.1 3.6-1.5 1.3.6-3.6 1.5zm14 14.3 3.6-1.5 1.3.6-3.6 1.5zm12.5-5.3 3.6-1.5 1.3.6-3.6 1.5z"/>
+  <!-- Rear support plinth and column -->
+  <path fill="#b8c3ca" d="m70 50.5 3.6-1.5 3.6 1.5-3.6 1.5z"/>
+  <path fill="#293848" d="M72 30h3.2v20.5H72z"/>
+  <path fill="#52667a" d="M72 30h1.5v20.5H72z"/>
+  <!-- Steel plinths for main spine -->
+  <path fill="#c2cbd1" d="m24.4 55.6 3.6-1.6 3.6 1.6-3.6 1.6zm31 8.8 3.8-1.7 3.8 1.7-3.8 1.7z"/>
+  <path fill="#7c8791" d="m24.4 55.6 3.6 1.6v2.1l-3.6-1.6zm3.6 1.6 3.6-1.6v2.1l-3.6 1.6zm27.4 7.2 3.8 1.7v2.2l-3.8-1.7zm3.8 1.7 3.8-1.7v2.2l-3.8 1.7z"/>
+  <!-- Main dark-slate steel columns -->
+  <path fill="#283646" d="M26.2 34.4h3.6v21.2h-3.6z"/>
+  <path fill="#556a7e" d="M26.2 34.4h1.8v21.2h-1.8z"/>
+  <!-- Steel V-truss and Warren cross-bracing -->
+  <path fill="none" stroke="#314356" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M28 45.5 18 31.8M28 45.5 39 38m-11 0 31.2 9.2M39 38 59.2 55M59.2 55 46 40.8M59.2 55 75.5 31.8M59.2 55 73.6 46"/>
+  <path fill="none" stroke="#6f859a" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" d="M28 44.6 18 31.2M28 37.2l31.2 9.2M39 37.5 59.2 54.2M59.2 54.2 75.5 31"/>
+  <!-- Front steel column -->
+  <path fill="#2d3e50" d="M57.1 42.5h4.2v22h-4.2z"/>
+  <path fill="#6d8296" d="M57.1 42.5h2v22h-2z"/>
+  <!-- Elevated canopy dark-slate steel fascia (exact match to PV deck corners) -->
+  <path fill="#253344" d="M10.5 25.2 62.5 40.0 89.5 17.8v4.6L62.5 44.6 10.5 29.8z"/>
+  <path fill="#566b80" d="M10.5 25.2 62.5 40.0v4.6L10.5 29.8z"/>
+  <path fill="#334558" d="M62.5 40.0 89.5 17.8v4.6L62.5 44.6z"/>
+  <!-- Tilted blue-slate PV array -->
+  <g transform="matrix(1 .28 -.82 .64 38 4.5)">
+    <rect width="50" height="32" rx="1.2" fill="url(#canopy-panel)" stroke="#d3e1eb" stroke-width="2.5"/>
+    <path fill="#c8f2ff" opacity=".2" d="M1 0h18l14.5 32H15zm22 0h4l14.5 32h-4z"/>
+    <path fill="none" stroke="#b9d4ea" stroke-opacity=".86" stroke-width="1.15" d="M10 0v32M20 0v32M30 0v32M40 0v32M0 10.7h50M0 21.3h50"/>
+    <path fill="none" stroke="#1e2d45" stroke-opacity=".35" stroke-width=".65" d="M5 0v32M15 0v32M25 0v32M35 0v32M45 0v32M0 16h50"/>
+  </g>
+</svg>

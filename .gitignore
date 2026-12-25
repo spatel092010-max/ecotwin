@@ -1,0 +1,11 @@
+node_modules/
+dist/
+qa-output/
+*.log
+*.pbf
+__pycache__/
+.vercel/
+.env*
+# Private planning notes
+EVENTS.md
+PRODUCT.md

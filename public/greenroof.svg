@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 80">
+  <defs>
+    <radialGradient id="greenroof-shadow">
+      <stop stop-color="#364428" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#364428" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="limestone-left" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e5d7b8"/>
+      <stop offset="1" stop-color="#c3b18d"/>
+    </linearGradient>
+    <linearGradient id="limestone-right" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#a29273"/>
+      <stop offset="1" stop-color="#7c6e53"/>
+    </linearGradient>
+    <linearGradient id="sedum-bed" x1=".12" y1="0" x2=".82" y2="1">
+      <stop stop-color="#cbe268"/>
+      <stop offset=".42" stop-color="#62ae49"/>
+      <stop offset=".85" stop-color="#22814f"/>
+      <stop offset="1" stop-color="#146244"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="48" cy="67" rx="45" ry="12" fill="url(#greenroof-shadow)"/>
+  <!-- Indiana limestone rooftop block -->
+  <path fill="url(#limestone-left)" d="M6 37 48 58v19L6 56z"/>
+  <path fill="url(#limestone-right)" d="M48 58 90 37v19L48 77z"/>
+  <!-- Limestone ashlar course lines and subtle stone variation -->
+  <path fill="none" stroke="#9e8c6a" stroke-opacity=".62" stroke-width="1" d="m6 44 42 21M6 50.5 48 71.5M20 44v6.5m15 7.5v6.5"/>
+  <path fill="none" stroke="#645842" stroke-opacity=".55" stroke-width="1" d="m48 65 42-21M48 71.5 90 50.5M63 57.5v6.5m14-13.5v6.5"/>
+  <!-- Recessed parapet interior walls -->
+  <path fill="#8b7c60" d="M14 37 48 20v8L21 41z"/>
+  <path fill="#b8a888" d="M48 20 82 37l-7 4L48 28z"/>
+  <!-- Gravel ballast border and dark soil base inside tray -->
+  <path fill="#aba492" d="M14 37 48 26l34 11-34 17z"/>
+  <path fill="#523f2e" d="M18 37.5 48 23.5l30 14L48 52z"/>
+  <!-- Top limestone parapet coping rim (even-odd hollow frame) -->
+  <path fill="#efe4c9" stroke="#c8b897" stroke-width=".85" stroke-linejoin="round" fill-rule="evenodd" d="M6 37 48 16l42 21-42 21zm8 0 34-17 34 17-34 17z"/>
+  <path fill="none" stroke="#fffaf0" stroke-opacity=".85" stroke-width="1" d="M7.2 37 48 57.2 88.8 37"/>
+  <!-- Tiny rooftop slate drain cap on front ballast -->
+  <ellipse cx="48" cy="50.8" rx="2.7" ry="1.3" fill="#5e6a73"/>
+  <ellipse cx="48" cy="50.6" rx="1.35" ry=".65" fill="#2d373f"/>
+  <!-- Layered meadow moss and sedum mounds filling the parapet tray -->
+  <path fill="#156343" d="M17 38q-2-10 10-12 6-10 19-8 10-6 18 2 14-1 14 11-2 9-13 10-7 8-20 8-12 4-24-2-6-3-4-9z"/>
+  <path fill="url(#sedum-bed)" d="M16 36q0-11 12-12 7-10 20-8 10-6 18 3 13 0 12 10-2 9-13 10-6 8-19 7-12 4-24-2-7-3-6-8z"/>
+  <!-- Bright chartreuse moss cushions -->
+  <path fill="#d2e76d" d="M22 30q6-7 16-3-4 6-13 4zm19-10q7-6 15-1-5 5-13 4zm17 10q7-4 13 2-5 5-12 2zm-24 10q8-4 15 1-6 5-13 2zm11-11q5-4 10 0-4 3-9 2z"/>
+  <!-- Blue-green echeveria / sedum rosettes -->
+  <path fill="#2e8b6f" d="M31 35q-4-5 1-6 4-4 7 1 5 0 2 5-3 5-10 0m29-6q-3-4 1-5 4-4 6 1 5 0 2 4-4 5-9 0m-14 12q-4-4 1-6 4-3 5 1 5 1 2 5-3 4-8 0"/>
+  <path fill="#7ec8a3" d="M34 34q-1-2 1-2.2 2 0 2 1.2 1 2-1.2 2zm28-5.5q-1-2 1-2t2 1.2q1 2-1 2zm-15 12q-1-2 1-2t1.8 1.1q1 2-1 2z"/>
+  <!-- Warm bronze-olive sedum accents spilling lightly over parapet rim -->
+  <path fill="#8e993e" d="M18 40q3-4 7-1 3 3-1 6-5 2-6-5m51-2q3-4 7-1 3 4-2 6-5 1-5-5"/>
+  <!-- Small meadow grass tufts peeking along rim for maquette silhouette -->
+  <path fill="#458e3f" d="M33 20q-3-6-7-7l4 9zm28-1 4-8 1 9zm-40 16-6-5 4 7z"/>
+  <path fill="#95cc52" d="M62 19l3-6 1 7zm-28 0-4-5 3 6z"/>
+  <!-- Tiny wildflower dots -->
+  <g>
+    <circle cx="29" cy="27" r="1.9" fill="#fff5d2"/>
+    <circle cx="29" cy="27" r=".8" fill="#eaad28"/>
+    <circle cx="48" cy="21" r="1.8" fill="#f8c840"/>
+    <circle cx="53" cy="23.5" r="1.35" fill="#fff7dd"/>
+    <circle cx="67" cy="29" r="1.85" fill="#ef7268"/>
+    <circle cx="67" cy="29" r=".7" fill="#ffeaa8"/>
+    <circle cx="44" cy="33" r="1.7" fill="#c7b0f4"/>
+    <circle cx="44" cy="33" r=".65" fill="#fff8df"/>
+    <circle cx="57" cy="38" r="1.7" fill="#fff4cd"/>
+    <circle cx="57" cy="38" r=".7" fill="#f0b028"/>
+    <circle cx="25" cy="37" r="1.5" fill="#f27a70"/>
+    <circle cx="37" cy="43" r="1.6" fill="#f8c840"/>
+    <circle cx="71" cy="35" r="1.4" fill="#d0bef6"/>
+  </g>
+</svg>

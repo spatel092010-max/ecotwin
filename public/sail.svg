@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 80">
+  <defs>
+    <radialGradient id="shadow"><stop stop-color="#183f31" stop-opacity=".42"/><stop offset="1" stop-color="#183f31" stop-opacity="0"/></radialGradient>
+    <linearGradient id="coral" x2="1" y2="1"><stop stop-color="#ffb08a"/><stop offset=".5" stop-color="#ff7a52"/><stop offset="1" stop-color="#dd4a2c"/></linearGradient>
+    <linearGradient id="cream" x2="1" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#f0d9b0"/></linearGradient>
+  </defs>
+  <ellipse cx="50" cy="68" rx="38" ry="10" fill="url(#shadow)"/>
+  <path d="m14 58 34-13 36 12-34 15z" fill="#d9c9a5"/>
+  <path d="m14 58 34-13 36 12-34 15z" fill="#0f3a3a" opacity=".18"/>
+  <path d="M15 59V21M49 71V34M83 58V16M48 46V8" stroke="#f7faf8" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M15 59V21M49 71V34M83 58V16M48 46V8" stroke="#8fa39b" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M15 21Q34 19 48 8q11 9 35 8-18 9-34 18Q35 28 15 21z" fill="url(#coral)"/>
+  <path d="M15 21Q34 19 48 8q-3 14 1 26Q35 28 15 21z" fill="url(#cream)"/>
+</svg>

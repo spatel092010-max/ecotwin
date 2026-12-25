@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#133d31">
+  <title>EcoTwin · Shade your walk to class</title>
+  <meta name="description" content="Find the sunniest walk on campus, fix it with trees and shade, and write the grant request.">
+  <link rel="icon" href="/mark.svg">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="/mark.svg" alt="">EcoTwin</a>
+    <button id="search" type="button" title="Switch campus or jump to a building" aria-label="Switch campus or jump to a building">
+      <i data-lucide="map-pin"></i>
+      <span id="campusLabel">IU Bloomington</span>
+      <i data-lucide="chevron-down"></i>
+    </button>
+    <button id="omni" type="button" aria-keyshortcuts="Control+K" aria-label="Find a building or action">
+      <i data-lucide="search"></i><span>Find a building or action</span><kbd>Ctrl K</kbd>
+    </button>
+    <nav id="modes" aria-label="Workspace mode">
+      <span class="glider"></span>
+      <button id="exploreTab" type="button" data-mode="explore"><i data-lucide="footprints"></i><span>Walk</span></button>
+      <button id="buildTab" type="button" data-mode="build"><i data-lucide="shovel"></i><span>Fix</span></button>
+      <button id="compare" type="button" data-mode="compare"><i data-lucide="columns-2"></i><span>Compare</span></button>
+    </nav>
+    <div class="space"></div>
+    <span id="saved" aria-live="polite"></span>
+    <button id="undo" type="button" title="Undo (Ctrl+Z)" aria-label="Undo"><i data-lucide="undo-2"></i></button>
+    <button id="redo" type="button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><i data-lucide="redo-2"></i></button>
+    <button id="export" type="button" class="primary" title="Write the grant request"><i data-lucide="file-pen-line"></i><span>Write the proposal</span></button>
+  </header>
+
+  <main>
+    <div id="map"></div>
+    <div id="loading" role="status" aria-live="polite">
+      <div class="loader">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path class="slab" fill="#163f35" d="M1 23l18 10 18-10v7L19 40 1 30z"/><path class="slab" fill="#398464" d="M1 13l18 10 18-10v7L19 30 1 20z"/><path class="slab" fill="#88bf57" d="M1 10 19 0l18 10-18 10z"/></svg>
+        <span id="loadingText">Building the 3D campus…</span>
+      </div>
+    </div>
+
+    <div id="splitCurtain" hidden>
+      <div class="split-pill split-pill-left" id="splitLeftLabel">Today</div>
+      <div class="split-pill split-pill-right" id="splitRightLabel">With your plan</div>
+      <div class="split-line" id="splitLine">
+        <div id="splitHandle" role="slider" tabindex="0" aria-label="Comparison split curtain" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" aria-valuetext="50% original campus">
+          <i data-lucide="grip-vertical"></i>
+        </div>
+      </div>
+      <div class="split-delta float" id="splitDeltaBar">
+        <span id="splitDelta"></span>
+        <button id="splitReport" type="button" class="split-action">Write the proposal</button>
+        <button id="splitClose" type="button" class="split-close" aria-label="Exit split comparison" title="Exit split comparison"><i data-lucide="x"></i></button>
+      </div>
+    </div>
+
+    <aside id="sidebar" aria-label="Campus plan summary">
+      <div class="row title-row">
+        <h1 id="title">Your walk to class</h1>
+        <button id="options" type="button" title="Plan options" aria-label="Plan options"><i data-lucide="ellipsis"></i></button>
+      </div>
+
+      <div class="ends">
+        <button type="button" id="fromBtn"><i data-lucide="circle"></i><span></span></button>
+        <button type="button" id="toBtn"><i data-lucide="map-pin"></i><span></span></button>
+        <button type="button" id="swapBtn" title="Swap start and class" aria-label="Swap start and class"><i data-lucide="arrow-up-down"></i></button>
+      </div>
+
+      <div id="verdict">
+        <p class="verdict-line"><span id="sunMin"></span><span id="sunUnit">min in full sun</span></p>
+        <div id="strip" role="img"></div>
+        <p id="feels"></p>
+      </div>
+
+      <div id="fixes">
+        <button type="button" id="fixTrees" class="primary"><i data-lucide="tree-deciduous"></i><span>Plant trees for me</span></button>
+        <button type="button" id="fixSails" class="outline"><i data-lucide="tent"></i><span>Add sails for me</span></button>
+      </div>
+
+      <div id="growing" hidden>
+        <h2 id="growTitle">As the trees grow</h2>
+        <div id="years" role="group" aria-labelledby="growTitle"></div>
+      </div>
+
+      <div class="budget-block">
+        <div class="row">
+          <div id="budget"></div>
+          <button type="button" id="moneyBtn" class="outline"><i data-lucide="pencil"></i><span>Edit money</span></button>
+        </div>
+        <div class="bar" role="presentation"><div id="meter"></div></div>
+        <p id="fundNote"></p>
+      </div>
+
+      <div id="paneTabs" role="tablist" aria-label="Walks and plan">
+        <span class="glider"></span>
+        <button type="button" role="tab" id="tabImpact" aria-controls="paneImpact" data-pane="impact" class="on" aria-selected="true">Sunniest walks</button>
+        <button type="button" role="tab" id="tabPlaced" aria-controls="panePlaced" data-pane="placed" aria-selected="false" tabindex="-1">Your plan <span id="count">0</span></button>
+      </div>
+
+      <section id="paneImpact" role="tabpanel" aria-labelledby="tabImpact">
+        <div id="hotList"></div>
+      </section>
+
+      <section id="panePlaced" role="tabpanel" aria-labelledby="tabPlaced" hidden>
+        <div id="placed"></div>
+        <div id="metrics" class="metric-list"></div>
+      </section>
+
+      <div class="tail">
+        <div id="source"><button type="button" id="info">How this is worked out</button> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></div>
+      </div>
+    </aside>
+
+    <button id="railToggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Hide plan panel" title="Hide plan panel"><i data-lucide="chevron-left"></i></button>
+
+    <button id="mobile" type="button" class="float" aria-controls="sidebar" aria-expanded="false"><i data-lucide="sun"></i><span id="mobileSun">Your walk</span></button>
+
+    <div class="top-left-bar">
+      <div class="float layers" id="layers" role="group" aria-label="Map layer"></div>
+      <div class="float weather" id="weather" role="group" aria-label="Weather and season"></div>
+    </div>
+
+    <div class="float time" id="timeBar">
+      <div class="time-main">
+        <button id="sunPlay" type="button" aria-label="Play sun sweep" aria-pressed="false" title="Play sun sweep"><i data-lucide="play"></i></button>
+        <i data-lucide="sun" class="sun-icon" aria-hidden="true"></i>
+        <output id="clock" for="hour">2 PM</output>
+        <button id="year" type="button" title="Change year, time and weather">Year 5</button>
+      </div>
+      <div class="time-slider-wrap">
+        <input aria-label="Time of day" type="range" id="hour" min="8" max="18" step="0.5" value="14">
+      </div>
+    </div>
+
+    <div id="previewBanner" class="float preview-banner" hidden role="status" aria-live="polite">
+      <div class="preview-info">
+        <strong id="previewTitle"></strong>
+        <span id="previewMeta"></span>
+      </div>
+      <div class="preview-actions">
+        <button id="previewCommit" type="button" class="primary">Commit Plan</button>
+        <button id="previewNext" type="button" class="outline">Next Strategy</button>
+        <button id="previewCancel" type="button" class="ghost">Cancel</button>
+      </div>
+    </div>
+
+    <canvas id="minimap" role="img" aria-label="Campus overview showing the visible area. Click to fly there."></canvas>
+    <div id="hoverName" aria-hidden="true"></div>
+
+    <div id="caption" hidden>
+      <div id="captionBars" aria-hidden="true"></div>
+      <p id="captionName" role="status"></p>
+      <span id="captionMeta"></span>
+      <div class="caption-actions">
+        <button id="captionGo" type="button" hidden></button>
+        <button id="tourStop" type="button">Stop</button>
+      </div>
+    </div>
+
+    <div id="glare" aria-hidden="true"></div>
+
+    <section id="hello" aria-labelledby="helloTitle" hidden>
+      <h2 id="helloTitle">Which walk to class cooks you?</h2>
+      <p>EcoTwin finds the walks on your campus with no shade, shows where trees would fix them, and writes the grant request to pay for it.</p>
+      <div class="caption-actions">
+        <button type="button" id="helloWorst">Show me the sunniest walk</button>
+        <button type="button" id="helloMine">Pick my own walk</button>
+      </div>
+    </section>
+
+    <div class="controls">
+      <button class="float" type="button" id="help" title="Shortcuts and walkthrough" aria-label="Shortcuts and walkthrough"><i data-lucide="circle-question-mark"></i></button>
+      <button class="float" type="button" id="livingToggle" aria-pressed="true" title="Toggle living campus motion" aria-label="Toggle living campus"><i data-lucide="wind"></i></button>
+      <button class="float" type="button" id="rotate" title="Rotate view" aria-label="Rotate view"><i data-lucide="compass"></i></button>
+      <div class="float zoom-pair">
+        <button id="plus" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+        <button id="minus" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+      </div>
+      <button class="float" type="button" id="home" title="Reset camera" aria-label="Reset camera"><i data-lucide="scan"></i></button>
+    </div>
+
+    <div class="dock">
+      <div id="prompt" role="status" aria-live="polite"></div>
+      <div id="places" class="float">
+        <button type="button" id="walkGo" class="primary"><i data-lucide="footprints"></i><span>Walk it</span></button>
+        <div id="hours" role="group" aria-label="When you walk"></div>
+      </div>
+      <div id="variants" class="float variants" hidden role="group" aria-label="Species or material variant"></div>
+      <div class="float" id="tools" role="toolbar" aria-label="Placement tools"></div>
+    </div>
+
+    <div id="detail" class="float" hidden></div>
+    <div id="legend" class="float" hidden></div>
+  </main>
+
+  <dialog id="modal"></dialog>
+  <dialog id="palette" aria-label="Find a building or action"></dialog>
+  <dialog id="coach" aria-label="Walkthrough"></dialog>
+  <section id="printSheet" aria-hidden="true"></section>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
