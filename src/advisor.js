@@ -391,7 +391,10 @@ export function generateStrategies(promptText = '', items = [], campus = null, o
       summaryFor: (delta, adds) => {
         const canopies = adds.filter(a => a.type === 'canopy').length
         const trees = adds.filter(a => a.type === 'tree').length
-        return `Shades ${anchorLabel} with ${trees} Red Maples${canopies ? ` and ${canopies} solar ${canopies === 1 ? 'canopy' : 'canopies'}` : ''} for −${delta.coolingF.toFixed(1)}°F peak relief.`
+        const base = `Shades ${anchorLabel} with ${trees} Red Maples${canopies ? ` and ${canopies} solar ${canopies === 1 ? 'canopy' : 'canopies'}` : ''}`
+        return delta.coolingF >= 0.05
+          ? `${base} for −${delta.coolingF.toFixed(1)}°F peak relief.`
+          : `${base} (+${Math.round(delta.shade).toLocaleString('en-US')} m² new canopy).`
       },
       rationale: `Prioritizes radiant heat relief around ${anchorLabel} using fast-spreading Red Maples, Grass-Grid Turfstone bays, sedum roofing, and shaded parking canopies.${parkingNote}`,
     },

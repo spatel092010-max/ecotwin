@@ -609,6 +609,16 @@ function openProposal() {
           ${field('sunF', '°F in the sun', 'number', 'min="0" max="160" step="0.1"')}
           ${field('shadeF', '°F in the shade', 'number', 'min="0" max="160" step="0.1"')}
         </div>
+        <details class="field-guide">
+          <summary>5-minute field check guide</summary>
+          <ol>
+            <li>Stand on the route for 15 minutes at a class change.</li>
+            <li>Count everyone who walks past you.</li>
+            <li>Take one thermometer reading in full sun.</li>
+            <li>Step into nearby shade a few steps away and take a second reading with the same thermometer.</li>
+            <li>Enter those values above to replace the highlighted gaps in the draft.</li>
+          </ol>
+        </details>
       </form>
       <article id="doc" class="doc"></article>
     </div>
@@ -1410,6 +1420,15 @@ function openAdvisorModal() {
     <div class="prompt-chips" id="advisorChips">${chips}</div>
     <textarea id="advisorBrief" placeholder="Example: Shade campus walkways during a heatwave with $120k." aria-label="Sustainability design brief"></textarea>
     <small id="advisorNote">Free local AI · First download uses 22 MB for the runtime, plus 23 MB for matching or 185 MB for questions.</small>
+    <details class="ai-ethics">
+      <summary>Model transparency &amp; limits</summary>
+      <ul>
+        <li><strong>Deterministic math:</strong> Site selection, budget totals, and shade minutes come from deterministic solar-geometry and Dijkstra routing math, never generated or hallucinated numbers.</li>
+        <li><strong>Local on-device AI:</strong> Xenova/all-MiniLM-L6-v2 (goal matching) and HuggingFaceTB/SmolLM2-135M-Instruct (discussion questions) execute 100% locally in WebAssembly/ONNX in the browser; no prompts are sent to external AI servers. Static model files download once from Hugging Face.</li>
+        <li><strong>Question guardrails:</strong> Drafted discussion questions receive only the plan’s intervention types and goal category, never your raw brief or campus location, and strip digits, dollar figures, and links.</li>
+        <li><strong>Limitations:</strong> Building heights and unmapped trees are proxy estimates, and utilities, soil, and accessibility are unchecked. Physical route checks are required before spending grant money.</li>
+      </ul>
+    </details>
     <div class="row" style="margin-top:8px;flex-wrap:wrap;gap:8px">
       <button type="button" class="outline" id="aiMatch">${icon('sparkles')}<span>Match my goal</span></button>
       <button type="button" id="advisorRun" class="primary">Generate plans</button>
@@ -1446,7 +1465,7 @@ function openAdvisorModal() {
           <p style="margin:0;color:var(--ink);font-weight:560">${esc(s.summary)}</p>
           <p class="strategy-rationale">${esc(s.rationale)}</p>
           <div class="strategy-delta">
-            <span>−${Number(d.coolingF ?? 0).toFixed(1)}°F cool</span>
+            <span>${Number(d.coolingF ?? 0) >= 0.05 ? `${formatCooling(d.coolingF)} cool` : `+${fmt(d.shade ?? 0)} m² shade`}</span>
             <span>+${money(d.savings ?? 0)}/yr</span>
             <span>+${fmt(d.energy ?? 0)} kWh</span>
             <span>+${fmt(d.water ?? 0)} gal</span>
@@ -2155,6 +2174,15 @@ function bindEvents() {
     <p><a href="/model.md" target="_blank" rel="noopener">Read the calculations and source data ↗</a></p>
     ${assumptionsFor(campus).map(a => `<p>${esc(a)}</p>`).join('')}
     <p>All metrics are illustrative scenario proxies relative to the original campus. Heights and landscaping include approximations. Verify engineering conditions in the field.</p>
+    <h3>Data &amp; model attribution</h3>
+    <ul class="info-list">
+      <li><strong>Campus geometry:</strong> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors (ODbL 1.0)</a>.</li>
+      <li><strong>Building heights:</strong> USGS 3DEP height estimates where available, plus level-based approximations.</li>
+      <li><strong>Heat index:</strong> National Weather Service Heat Index.</li>
+      <li><strong>On-device AI models:</strong> <a href="https://huggingface.co/Xenova/all-MiniLM-L6-v2" target="_blank" rel="noopener">Xenova/all-MiniLM-L6-v2</a> (goal matching) and <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct" target="_blank" rel="noopener">HuggingFaceTB/SmolLM2-135M-Instruct</a> (discussion questions), run locally in WebAssembly/ONNX.</li>
+    </ul>
+    <h3>AI-assisted development disclosure</h3>
+    <p>Significant AI assistance was used to build EcoTwin. Coding agents generated and revised application code, visual design, data processing, tests, documentation, and the walkthrough. Disclosed here for transparency; anyone entering a competition should describe their own contributions and check the event’s permitted build period.</p>
   `))
 
   on('#fromBtn', () => pickPlace('from'))
@@ -2162,6 +2190,7 @@ function bindEvents() {
   on('#swapBtn', () => walk && setWalk(walk.to, walk.from, { frame: false }))
   on('#fixTrees', () => autoFix(['tree']))
   on('#fixSails', () => autoFix(['sail']))
+  on('#aiAdvisorBtn', openAdvisorModal)
   on('#moneyBtn', openMoney)
   on('#walkGo', startStroll)
   on('#captionGo', () => {
