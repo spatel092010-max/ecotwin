@@ -1,5 +1,18 @@
 // Records the captioned walkthrough. Run with the dev server up: node demo.mjs
+// Field readings are never invented. Pass the ones you measured on the route, or the
+// proposal gaps stay blank in the video:
+//   FIELD_COUNT=84 FIELD_SUN_F=41.2 FIELD_SHADE_F=37.5 node demo.mjs
 import { chromium } from 'playwright'
+
+const field = name => {
+  const v = process.env[name]
+  if (v === undefined || v === '') return null
+  if (!Number.isFinite(Number(v))) throw new Error(`${name} must be a number, got "${v}"`)
+  return v
+}
+const readings = { count: field('FIELD_COUNT'), sunF: field('FIELD_SUN_F'), shadeF: field('FIELD_SHADE_F') }
+const measured = Object.values(readings).some(v => v !== null)
+const division = process.env.DIVISION || 'Middle/High School division'
 
 const size = { width: 1360, height: 940 }
 const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-gpu', '--use-angle=d3d11'] })
@@ -33,6 +46,7 @@ try {
     await p.waitForTimeout(500)
   }
 
+  await say(`Cosmo Hacks 2026 · ${division}`, 4000)
   await say('Campuses plant trees where there is room. Students need them where they walk.', 8000)
   await p.click('#helloWorst')
   await say('EcoTwin found the sunniest dorm-to-class walk at Indiana University. Orange means full sun.', 8500)
@@ -63,13 +77,18 @@ try {
   await say('Then EcoTwin drafts the grant request: the problem, the map, the change and the budget.', 7500)
   await p.locator('#doc').evaluate(el => el.scrollTo({ top: 620, behavior: 'smooth' }))
   await say('Highlighted gaps are things only a student can add, such as a 15-minute people count.', 5500)
-  await p.locator('[data-answer="count"]').pressSequentially('84', { delay: 220 })
-  await p.locator('[data-answer="sunF"]').pressSequentially('96', { delay: 220 })
-  await p.locator('[data-answer="shadeF"]').pressSequentially('84', { delay: 220 })
-  await say('These readings are sample entries for the video. Yours come from standing on the route.', 6500)
+  if (measured) {
+    for (const [key, value] of Object.entries(readings)) {
+      if (value !== null) await p.locator(`[data-answer="${key}"]`).pressSequentially(String(value), { delay: 220 })
+    }
+    await say('These are readings measured on a real route, typed in by hand.', 6500)
+  } else {
+    await say('EcoTwin never guesses these. They stay blank until a student measures them.', 6500)
+  }
   await p.locator('#doc').evaluate(el => el.scrollTo({ top: 1500, behavior: 'smooth' }))
   await say('It also says what is still unknown, because a reviewer will ask.', 6500)
   await close()
+  await say('Coding agents wrote much of this code. The optional advisor runs small AI models in the browser; the shade, heat and budget math is plain code.', 7500)
   await say('EcoTwin. Find the walk that cooks you, fix it, and take the plan to your school.', 7000)
   const video = p.video()
   await p.close()

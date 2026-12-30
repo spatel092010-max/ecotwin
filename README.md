@@ -6,6 +6,14 @@
 
 Campuses plant trees where there is room, which is not always where people walk. EcoTwin measures how much of a real walking route is in full sun, shows where trees or shade sails would help most for the money, and turns the result into a grant request.
 
+## Cosmo Hacks 2026
+
+- **Division:** Middle/High School.
+- **Built during the event:** every commit in this repository is dated inside the official build window (December 19, 2026 at 10 AM CST to January 18, 2027 at 4 PM CST). The first commit is from December 25, 2026. See the [commit history](https://github.com/spatel092010-max/ecotwin/commits/main).
+- **Prior work:** none. No code, data or design from before the build window is reused.
+- **AI use:** see [AI & development disclosure](#ai--development-disclosure) below.
+- **Field readings:** the proposal's people count and sun/shade temperatures are left blank until a student measures them on the route. The demo recording (`demo.mjs`) only fills them from readings passed in as `FIELD_COUNT`, `FIELD_SUN_F` and `FIELD_SHADE_F`.
+
 ## The two-minute version
 
 1. The app opens on the sunniest dorm-to-class walk it can find. Choose **Walk it** to follow a student along the route while the temperature climbs.
